@@ -2,36 +2,54 @@
   "name": "tree-sitter-re2c",
   "version": "0.1.0",
   "description": "re2c grammar for tree-sitter",
-  "author": "Alexandre Muller",
-  "main": "bindings/node",
-  "license": "MIT",
-  "homepage": "https://github.com/alemuller/tree-sitter-re2c#readme",
-  "bugs": {
-    "url": "https://github.com/alemuller/tree-sitter-re2c/issues"
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tree-sitter-grammars/tree-sitter-re2c.git"
   },
+  "license": "MIT",
+  "author": {
+    "name": "Alexandre Muller"
+  },
+  "main": "bindings/node",
+  "types": "bindings/node",
   "keywords": [
-    "parsing",
     "incremental",
+    "parsing",
     "tree-sitter",
     "re2c"
   ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "binding.gyp",
+    "prebuilds/**",
+    "bindings/node/*",
+    "queries/*",
+    "src/**",
+    "*.wasm"
+  ],
   "dependencies": {
-    "nan": "^2.12.1"
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
-    "eslint": "^8.47.0",
-    "eslint-config-google": "^0.14.0",
-    "tree-sitter-cli": "^0.20.1"
+    "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
   },
   "scripts": {
-    "test": "tree-sitter test"
-  },
-  "tree-sitter": [
-    {
-      "scope": "source.re",
-      "file-types": [
-        "re"
-      ]
-    }
-  ]
+    "install": "node-gyp-build",
+    "prestart": "tree-sitter build --wasm",
+    "start": "tree-sitter playground",
+    "test": "node --test bindings/node/*_test.js"
+  }
 }

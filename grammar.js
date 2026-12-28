@@ -5,16 +5,13 @@
  * @license MIT
  */
 
-/* eslint-disable arrow-parens */
-/* eslint-disable camelcase */
-/* eslint-disable-next-line spaced-comment */
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
 const NAME = /[a-zA-Z_][a-zA-Z0-9_]*/;
 const LEX_BLOCK_END = /([^*]|[\r\n]|(\*+([^*/]|[\r\n])))*/;
 
-module.exports = grammar({
+export default grammar({
   name: 're2c',
 
   word: $ => $.identifier,
