@@ -217,6 +217,7 @@
   {
     "type": "comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -2628,24 +2629,16 @@
     "named": true
   },
   {
-    "type": "include",
-    "named": false
-  },
-  {
     "type": "indent",
     "named": false
   },
   {
     "type": "label",
-    "named": true
+    "named": false
   },
   {
     "type": "label",
-    "named": false
-  },
-  {
-    "type": "labelprefix",
-    "named": false
+    "named": true
   },
   {
     "type": "line",
@@ -2737,10 +2730,6 @@
   },
   {
     "type": "tags",
-    "named": false
-  },
-  {
-    "type": "types",
     "named": false
   },
   {
