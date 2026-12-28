@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "re2c",
   "word": "identifier",
   "rules": {
@@ -3375,5 +3376,6 @@
   "supertypes": [
     "_atom",
     "_escape"
-  ]
+  ],
+  "reserved": {}
 }
